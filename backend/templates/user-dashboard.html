@@ -1,0 +1,177 @@
+{{define "user-dashboard-content"}}
+<div class="container mt-4 mt-md-5"> 
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <h4 class="mb-2 mb-md-0">Mis Rutinas</h4>
+        <div>
+            <button id="btnCrearRutina" class="btn btn-primary me-2 mb-2 mb-md-0" data-bs-toggle="modal" data-bs-target="#createRoutineModal">
+                <i class="bi bi-plus-circle me-1"></i> Nueva Rutina
+            </button>
+            <button id="btnVerProgreso" class="btn btn-outline-secondary mb-2 mb-md-0" onclick="window.location.href='/user/progress';">
+                <i class="bi bi-bar-chart me-1"></i> Ver Progreso
+            </button>
+        </div>
+    </div>
+    
+    <div id="routine-notification" class="alert" style="display:none;"></div>
+
+    <div class="row" id="rutinasContainer">
+        <p class="text-center text-muted" id="loadingMessage">Cargando tus rutinas...</p>
+    </div>
+
+</div>
+
+<div class="modal fade" id="createRoutineModal" tabindex="-1" aria-labelledby="createRoutineModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createRoutineModalLabel">Crear Nueva Rutina</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="create-routine-notification" class="alert" style="display:none;"></div>
+                <form id="createRoutineForm">
+                    <div class="mb-3">
+                        <label for="routineName" class="form-label">Nombre de la Rutina</label>
+                        <input type="text" class="form-control" id="routineName" name="nombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="routineDescription" class="form-label">Descripción</label>
+                        <textarea class="form-control" id="routineDescription" name="descripcion" rows="3"></textarea>
+                    </div>
+
+                    <hr>
+                    <h6>Ejercicios en la Rutina</h6>
+                    
+                    <div id="exercisesInRoutineContainer">
+                        <p id="no-exercises-placeholder" class="text-muted text-center">Aún no has añadido ejercicios.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-sm btn-outline-secondary mt-3" id="openExerciseBrowserBtn" data-bs-toggle="modal" data-bs-target="#exerciseBrowserModal">
+                        <i class="bi bi-plus-lg"></i> Añadir Ejercicio
+                    </button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" form="createRoutineForm">Guardar Rutina</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exerciseBrowserModal" tabindex="-1" aria-labelledby="exerciseBrowserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exerciseBrowserModalLabel">Seleccionar Ejercicios</h5>
+                
+                <button type="button" class="btn-close" id="exerciseBrowserCloseBtn" aria-label="Cancelar"></button>
+            
+            </div>
+            <div class="modal-body bg-light">
+                
+                <div class="sticky-top bg-light pt-2 pb-3" style="top: -1.5rem;">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control" id="exerciseSearchInput" placeholder="Buscar ejercicio por nombre...">
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+                                Filtros
+                            </button>
+                            
+                            <span id="active-filters-badge" class="badge bg-primary ms-2" style="display: none;">
+                                <span>Filtros Activos </span><a href="#" id="clearFiltersBtn" class="text-white"><i class="bi bi-x"></i></a>
+                            </span>
+
+                        </div>
+                        <small id="exercise-count" class="text-muted"></small>
+                    </div>
+
+                    <div class="collapse" id="filterCollapse">
+                         <div class="card card-body mt-2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="filterCategoria" class="form-label">Categoría</Glabel>
+                                    <select id="filterCategoria" class="form-select">
+                                        <option value="">Todas</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="filterGrupoMuscular" class="form-label">Grupo Muscular</Glabel>
+                                    <select id="filterGrupoMuscular" class="form-select">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exerciseListContainer">
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="exerciseBrowserCancelBtn">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="acceptExerciseSelectionBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="viewRoutineModal" tabindex="-1" aria-labelledby="viewRoutineModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewRoutineModalLabel">Detalle de Rutina</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div id="viewRoutineNotification" class="alert" style="display:none;"></div>
+        <div id="viewRoutineContent"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" id="deleteRoutineBtn">
+          <i class="bi bi-trash"></i> Eliminar
+        </button>
+        <button type="button" class="btn btn-primary" id="editRoutineBtn">
+          <i class="bi bi-pencil"></i> Editar
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="confirmMarkDoneModal" tabindex="-1" aria-labelledby="confirmMarkDoneLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="confirmMarkDoneLabel">Confirmar acción</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        ¿Seguro que querés marcar esta rutina como completada?
+        <small class="text-muted d-block mt-2">
+          Esta acción registrará tu progreso en el historial de entrenamientos.
+        </small>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-success" id="confirmMarkDoneBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{end}}
+
+{{define "scripts-user-dashboard"}}
+<script src="/static/js/user-dashboard.js"></script>
+{{end}}

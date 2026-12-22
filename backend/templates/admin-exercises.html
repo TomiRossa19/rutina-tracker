@@ -1,0 +1,111 @@
+{{define "admin-exercises-content"}}
+<div class="container mt-4 mt-md-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-2 mb-md-0">Gestión de Ejercicios</h4>
+    <button id="btnCrearEjercicio" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exerciseModal">
+      <i class="bi bi-plus-circle me-1"></i> Nuevo Ejercicio
+    </button>
+  </div>
+
+  <div id="admin-exercise-notification" class="alert" style="display:none;"></div>
+
+  <div class="card card-body mb-4 shadow-sm">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input type="search" class="form-control" id="search-input" placeholder="Buscar por nombre...">
+      </div>
+      <div class="col-md-4">
+        <select id="filter-categoria" class="form-select">
+          <option value="">Todas las Categorías</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <select id="filter-grupo" class="form-select">
+          <option value="">Todos los Grupos</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm" style="border-radius: 0.5rem; overflow: hidden;">
+      <thead class="table-light">
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Grupo Muscular</th>
+          <th>Dificultad</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="exercise-table-body">
+      </tbody>
+    </table>
+  </div>
+  <p id="loading-exercises" class="text-center text-muted">Cargando ejercicios...</p>
+  <p id="no-exercises" class="text-center text-muted" style="display: none;">No se encontraron ejercicios.</p>
+
+</div>
+
+<div class="modal fade" id="exerciseModal" tabindex="-1" aria-labelledby="exerciseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exerciseModalLabel">Crear Nuevo Ejercicio</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="exerciseForm">
+        <div class="modal-body">
+          <div id="modal-notification" class="alert" style="display:none;"></div>
+          <input type="hidden" id="exerciseId" name="exerciseId">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" required>
+          </div>
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="categoria" class="form-label">Categoría</label>
+              <input type="text" class="form-control" id="categoria" name="categoria"
+                placeholder="Ej: Fuerza, Cardio, Flexibilidad...">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="grupoMuscular" class="form-label">Grupo Muscular</label>
+              <input type="text" class="form-control" id="grupoMuscular" name="grupoMuscular"
+                placeholder="Ej: Pectorales, Piernas...">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="nivelDificultad" class="form-label">Nivel de Dificultad (1-10)</label>
+              <input type="number" class="form-control" id="nivelDificultad" name="nivelDificultad" min="1" max="10"
+                value="5">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="imagenVideo" class="form-label">URL de Imagen/Video</label>
+              <input type="url" class="form-control" id="imagenVideo" name="imagenVideo">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="instrucciones" class="form-label">Instrucciones</label>
+            <textarea class="form-control" id="instrucciones" name="instrucciones" rows="5"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="exerciseBrowserCancelBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveExerciseBtn">Guardar Ejercicio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "scripts-admin-exercises"}}
+<script src="/static/js/admin-exercises.js"></script>
+{{end}}

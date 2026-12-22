@@ -1,0 +1,77 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REC CODERS - Plataforma Fitness</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    {{template "header" .}}
+
+    <main class="container-fluid mt-4">
+        {{if .TemplateName}}
+            {{if eq .TemplateName "login"}}
+                {{template "login-content" .}}
+            {{else if eq .TemplateName "register"}}
+                {{template "register-content" .}}
+            {{else if eq .TemplateName "index"}}
+                {{template "index-content" .}}
+            {{else if eq .TemplateName "user-dashboard"}}
+                {{template "user-dashboard-content" .}}
+            {{else if eq .TemplateName "profile"}}
+                {{template "profile-content" .}}
+            {{else if eq .TemplateName "user-progress"}}
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                {{template "user-progress-content" .}}
+            {{else if eq .TemplateName "exercises-catalog"}}
+                {{template "exercises-catalog-content" .}}
+            {{else if eq .TemplateName "admin-dashboard"}}
+                {{template "admin-dashboard-content" .}}
+            {{else if eq .TemplateName "admin-exercises"}}
+                {{template "admin-exercises-content" .}}
+            {{else if eq .TemplateName "admin-users"}}
+                {{template "admin-users-content" .}}
+            {{else if eq .TemplateName "admin-logs"}}
+                {{template "admin-logs-content" .}}
+            {{end}}
+        {{else}}
+            <p>Página no encontrada o en construcción.</p>
+        {{end}}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    {{if .TemplateName}}
+        {{if eq .TemplateName "register"}}
+            {{template "scripts-register" .}}
+        {{else if eq .TemplateName "login"}}
+            {{template "scripts-login" .}}
+        {{else if eq .TemplateName "index"}}
+            {{template "scripts-index" .}}
+        {{else if eq .TemplateName "user-dashboard"}}
+            {{template "scripts-user-dashboard" .}}
+        {{else if eq .TemplateName "profile"}}
+            {{template "scripts-profile" .}}
+        {{else if eq .TemplateName "user-progress"}}
+            {{template "scripts-user-progress" .}}
+        {{else if eq .TemplateName "exercises-catalog"}}
+            {{template "scripts-exercises-catalog" .}}
+        {{else if eq .TemplateName "admin-dashboard"}}
+            {{template "scripts-admin-dashboard" .}}
+        {{else if eq .TemplateName "admin-exercises"}}
+            {{template "scripts-admin-exercises" .}}
+        {{else if eq .TemplateName "admin-users"}}
+            {{template "scripts-admin-users" .}}
+        {{else if eq .TemplateName "admin-logs"}}
+            {{template "scripts-admin-logs" .}}
+        {{end}}
+    {{end}}
+
+    <script src="/static/js/common.js"></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,19 @@
+{{define "index-content"}}
+<div id="index-content-container" class="d-flex flex-column justify-content-center align-items-center text-center py-4" style="min-height: 80vh;">
+
+    <div style="animation: fadeInUp 0.6s ease-out;">
+        <h1 class="display-4 fw-bold mb-4">Bienvenido a REC CODERS Fitness</h1>
+        <p class="lead text-muted mb-5">Tu plataforma definitiva para gestionar ejercicios y rutinas.</p>
+        
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/login" class="btn btn-primary btn-lg px-4 gap-3">Iniciar Sesión</a>
+            <a href="/register" class="btn btn-secondary btn-lg px-4">Registrarse</a>
+        </div>
+    </div>
+
+</div>
+{{end}}
+
+{{define "scripts-index"}}
+<script src="/static/js/index.js"></script>
+{{end}}

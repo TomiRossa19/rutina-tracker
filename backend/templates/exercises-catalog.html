@@ -1,0 +1,58 @@
+{{define "exercises-catalog-content"}}
+<div class="container mt-4 mt-md-5">
+
+    <div class="row">
+        <div class="col-12">
+            <h4 class="mb-4">Catálogo de Ejercicios</h4>
+            <div id="catalog-notification" class="alert" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="card card-body mb-4 shadow-sm border-0" id="filter-bar">
+        <div class="row g-2">
+            
+            <div class="col-12 col-lg-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control" id="exerciseSearchInput" placeholder="Buscar ejercicio por nombre...">
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-3">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start" type="button" id="filterCategoriaBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        Todas las Categorías
+                    </button>
+                    <ul class="dropdown-menu custom-dropdown-menu" id="filterCategoriaMenu" aria-labelledby="filterCategoriaBtn">
+                        </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-3">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start" type="button" id="filterGrupoMuscularBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        Todos los Grupos
+                    </button>
+                    <ul class="dropdown-menu custom-dropdown-menu" id="filterGrupoMuscularMenu" aria-labelledby="filterGrupoMuscularBtn">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="exercise-list-container">
+        <p class="text-center text-muted" id="loadingExercisesMsg">
+            Cargando ejercicios...
+        </p>
+    </div>
+
+    <p id="no-exercises-msg" class="text-center text-muted mt-5" style="display: none;">
+        No se encontraron ejercicios con esos filtros.
+    </p>
+
+</div> 
+{{end}}
+
+{{define "scripts-exercises-catalog"}}
+<script src="/static/js/exercises-catalog.js"></script>
+{{end}}

@@ -1,0 +1,231 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- 🎨 NUEVA PALETA DE COLORES FITNESS --- */
+:root {
+    --primary-color: #007BFF;   /* Azul enérgico para acciones principales */
+    --primary-hover: #0056b3;   /* Azul más oscuro para hover */
+    --dark-color: #343a40;      /* Gris oscuro para texto, más suave que el negro */
+    --light-gray: #f8f9fa;     /* Gris muy claro para fondos */
+    --white-color: #ffffff;    /* Blanco puro para cards y elementos */
+    --border-color: #dee2e6;    /* Color sutil para bordes */
+    --success-color: #28a745;   /* Verde para éxito */
+    --danger-color: #dc3545;     /* Rojo para peligro */
+}
+
+/* --- Estilos Globales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-gray); /* Fondo gris claro por defecto */
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* --- Barra de Navegación --- */
+.navbar {
+    background-color: var(--white-color) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.navbar-brand {
+    color: var(--dark-color) !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.nav-link {
+    color: var(--dark-color) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+.nav-link.text-danger:hover {
+    color: #a72834 !important;
+}
+
+
+/* --- Formularios y Cards --- */
+.auth-container {
+    padding: 2rem 1rem;
+}
+
+.card {
+    border-radius: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+/* --- Estilos Mejorados para la Tarjeta de Bienvenida --- */
+.user-welcome-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    max-width: 500px;
+    width: 100%;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+}
+.user-welcome-card-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+.user-welcome-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+}
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: var(--white-color);
+    font-size: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+.user-info h4 {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+.user-info p {
+    color: #6c757d;
+}
+.user-status-badge {
+    background-color: var(--success-color);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+/* --- Botón de Cerrar Sesión --- */
+.logout-button {
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.2);
+    color: var(--danger-color);
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+.logout-button:hover {
+    background: var(--danger-color);
+    color: var(--white-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.25);
+}
+
+
+/* Hace que el botón del dropdown se vea como un campo de formulario */
+.dropdown-toggle.btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--dark-color);
+    background-color: var(--white-color);
+    /* Alinea el texto a la izquierda como un input */
+    text-align: left; 
+    /* Asegura que el ícono de flecha esté a la derecha */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-toggle.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #caced1;
+}
+
+/* Limita la altura del menú y añade scroll */
+.custom-dropdown-menu {
+    max-height: 280px;
+    overflow-y: auto;
+    border-radius: 0.5rem; /* Bordes redondeados */
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.custom-dropdown-menu .dropdown-item {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+.custom-dropdown-menu .dropdown-item:hover {
+    background-color: #e0e0e0; /* Un gris muy claro */
+    color: var(--dark-color);  /* Asegura que el texto siga siendo oscuro */
+}
+.custom-dropdown-menu .dropdown-item:active {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* Le da a la barra de filtros un z-index más alto que las tarjetas de ejercicios */
+#filter-bar {
+    position: relative; /* Necesario para que z-index funcione */
+    z-index: 2;         /* 2 es suficiente para estar sobre el z-index 'auto' de las cards */
+}
+
+/* --- Animaciones --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 📱 Media Queries para Móviles (Max 576px) --- */
+@media (max-width: 576px) {
+
+    /* ... (Las reglas de .select-exercise-btn que te di antes están bien) ... */
+    
+    /* 1. Compactar Botones de Ejercicios (se mantiene) */
+    .select-exercise-btn {
+        padding-left: 0.5rem !important; 
+        padding-right: 0.5rem !important;
+        font-size: 0.8rem;
+        min-width: 40px; 
+    }
+    .select-exercise-btn span {
+        display: none; /* Oculta el texto */
+    }
+    .select-exercise-btn .bi-plus,
+    .select-exercise-btn .bi-check-lg {
+        display: inline-block !important;
+        margin-right: 0 !important; 
+    }
+
+    /* 2. Ajuste del Badge de Filtros Activos (REEMPLAZAR ESTO) */
+    #active-filters-badge {
+        font-size: 0.75rem;
+        /* Padding ajustado para verse bien solo con la 'x' */
+        padding: 0.25rem 0.5rem !important; 
+        margin-left: 0.25rem !important; /* Menos espacio */
+        vertical-align: middle; /* Alinea el badge con el botón "Filtros" */
+    }
+
+    /* 3. ¡NUEVO! Ocultar el texto "Filtros Activos" dentro del badge */
+    #active-filters-badge span {
+        display: none;
+    }
+    
+    /* 4. ¡NUEVO! Asegurar que la 'x' sea fácil de presionar */
+    #active-filters-badge a {
+        font-size: 1rem; /* Aumenta el tamaño del ícono 'x' */
+        vertical-align: middle;
+        padding-left: 0.1rem; /* Pequeño espacio interno */
+    }
+}

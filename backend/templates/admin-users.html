@@ -1,0 +1,47 @@
+{{define "admin-users-content"}}
+<div class="container mt-4 mt-md-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-2 mb-md-0">Gestión de Usuarios</h4>
+  </div>
+
+  <div id="admin-user-notification" class="alert" style="display: none"></div>
+
+  <div class="card card-body mb-4 shadow-sm">
+    <div class="row g-2">
+      <div class="col-md-6">
+        <input
+          type="search"
+          class="form-control"
+          id="search-user-input"
+          placeholder="Buscar por nombre de usuario o email..."
+        />
+      </div>
+      <div class="col-md-6"></div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table
+      class="table table-hover align-middle bg-white shadow-sm"
+      style="border-radius: 0.5rem; overflow: hidden"
+    >
+      <thead class="table-light">
+        <tr>
+          <th>Nombre de Usuario</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Objetivo</th>
+          <th>Nivel</th>
+        </tr>
+      </thead>
+      <tbody id="user-table-body"></tbody>
+    </table>
+  </div>
+  <p id="loading-users" class="text-center text-muted">Cargando usuarios...</p>
+  <p id="no-users" class="text-center text-muted" style="display: none">
+    No se encontraron usuarios.
+  </p>
+</div>
+{{end}} {{define "scripts-admin-users"}}
+<script src="/static/js/admin-users.js"></script>
+{{end}}

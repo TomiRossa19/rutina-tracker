@@ -1,0 +1,100 @@
+{{define "user-progress-content"}}
+<div class="container mt-4 mt-md-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Seguimiento de Progreso</h4>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='/user';">
+            <i class="bi bi-arrow-left me-1"></i> Volver a Rutinas
+        </button>
+    </div>
+    
+    <div id="progress-notification" class="alert" style="display:none;"></div>
+    
+    <div class="row" id="statsContainer">
+        <div class="col-12">
+            <p class="text-center text-muted" id="loadingProgressMsg">Cargando tu historial y estadísticas...</p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Frecuencia Semanal</h6>
+                    <h2 class="card-title" id="frecuenciaSemanal">0.0</h2>
+                    <p class="card-text small text-success">Entrenamientos por semana (promedio)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Rutinas Más Usadas</h6>
+                    <ul id="rutinasPopularesList" class="list-unstyled small">
+                        </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm" id="history-card">
+                <div class="card-header bg-light">
+                    Historial de Entrenamientos
+                </div>
+                <div class="card-body">
+                    <div id="workoutsHistoryContainer">
+                        <p class="text-muted text-center">No hay entrenamientos registrados.</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center" id="pagination-controls" style="display: none!important;">
+                    <div class="d-flex align-items-center me-3 mb-2 mb-md-0">
+                        <label for="itemsPerPageSelect" class="form-label mb-0 me-2 small">Mostrar:</label>
+                        <select class="form-select form-select-sm" id="itemsPerPageSelect" style="width: 75px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                        </select>
+                    </div>
+                    <nav aria-label="Paginación de historial">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item" id="prevPageBtn">
+                                <a class="page-link" href="#" aria-label="Anterior">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item d-flex align-items-center px-2">
+                                <input type="number" class="form-control form-control-sm" id="currentPageInput" value="1" min="1" style="width: 60px; text-align: center;">
+                                <span class="ms-2 text-muted small">de <span id="totalPagesSpan">1</span></span>
+                            </li>
+                            <li class="page-item" id="nextPageBtn">
+                                <a class="page-link" href="#" aria-label="Siguiente">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    Progreso por Ejercicio
+                    <div style="max-width: 300px;">
+                        <select id="exerciseSelect" class="form-select form-select-sm" style="display: none;"></select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="progressGraphsContainer" style="min-height: 300px; position: relative;">
+                        <p class="text-muted" id="graphs-placeholder">No hay datos de progreso de peso para mostrar.</p>
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{{end}}
+
+{{define "scripts-user-progress"}}
+<script src="/static/js/user-progress.js"></script>
+{{end}}
